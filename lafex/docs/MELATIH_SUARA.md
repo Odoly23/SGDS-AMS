@@ -19,6 +19,21 @@
 
 **Aturan kualitas data:** hanya rekaman berstatus *disetujui* dengan transkripsi dari **kontributor atau admin** yang diekspor. **Draf Whisper tidak pernah diekspor** (kalau tidak, model belajar dari kesalahannya sendiri). Berkas ekspor tidak memuat kode pengirim/nama; nama berkas hanya nomor rekaman.
 
+## Tanpa terminal: tombol di halaman admin
+Admin membuka **Suara & Model** (`/ai/suara/`), memilih lian, lalu menekan:
+- **Siapkan data**: mengekspor rekaman yang sudah disetujui dan bertranskripsi (sama dengan `export_suara`).
+- **Latih model**: mengekspor ulang, lalu melatih Whisper (`training/finetune_whisper.py`) dengan model dari `LATIH_MODEL`.
+
+Tombol hanya **mencatat** pekerjaan. Yang mengerjakannya adalah **pekerja** di server ber-GPU, dijalankan sekali oleh yang mengurus server dan dibiarkan berjalan:
+```bash
+python manage.py jalankan_latihan          # terus memantau antrean
+```
+(atau `--sekali` dari cron.) Riwayat, status, dan galat (mis. "Hanya 3 rekaman") tampil di halaman yang sama. Admin mendapat peringatan kalau pekerjaan antre lebih dari 10 menit, artinya pekerja belum berjalan. Hanya satu pekerjaan dalam satu waktu.
+
+Pengaturan di `.env`: `LATIH_MODEL` (bawaan `openai/whisper-small`), `LATIH_EPOCHS`, `LATIH_TIMEOUT` (detik), `LATIH_PYTHON` (python dari venv yang punya torch/transformers, bila berbeda dari pekerja).
+
+**Yang belum diuji:** pekerja dan latih di GPU belum pernah dijalankan dengan model asli. Uji dulu dengan `LATIH_EPOCHS` kecil dan data sungguhan. Hasil latih belum otomatis dipakai pengguna: model baru harus disajikan (faster-whisper) dan `STT_URL`/`STT_MODEL` diisi.
+
 ## Langkah kerja
 1. Kontributor merekam kalimat dan (opsional) menulis ucapannya. Admin menyetujui di **Tinjau**, memakai **Whisper (draf)** untuk mempercepat, lalu **memperbaiki dan menyimpan** transkripsi (itu menandainya "diperiksa admin").
 2. Pantau menit data di **/ai/suara/**. Satu bahasa per model.

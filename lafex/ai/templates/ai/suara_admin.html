@@ -30,8 +30,40 @@
 </div>
 
 <div class="main-content p-3 mb-3">
-	<h2 class="judul-langkah mt-0">Ekspor &amp; latih</h2>
-<pre class="mb-2" style="white-space:pre-wrap">python manage.py export_suara --out data_suara --bahasa fataluku</pre>
-	<p class="small mb-0">Hasil: <code>data_suara/whisper/</code> (train.jsonl + wav 16 kHz) dan <code>data_suara/xtts/</code> (metadata.csv + wav 22,05 kHz). Langkah latih lengkap ada di <code>docs/MELATIH_SUARA.md</code>.</p>
+	<h2 class="judul-langkah mt-0">Siapkan data &amp; latih</h2>
+	<p class="small mb-2">Tekan tombol. Pekerjaan masuk antrean dan dikerjakan di server (butuh GPU untuk latih). Hanya satu pekerjaan dalam satu waktu.</p>
+	{% if aktif %}
+		<div class="alert alert-warning small mb-2">Ada pekerjaan yang sedang antre atau berjalan. Tunggu sampai selesai sebelum memulai yang baru.</div>
+	{% endif %}
+	{% if antre_lama %}
+		<div class="alert alert-danger small mb-2">Pekerjaan sudah antre lebih dari 10 menit. Pekerja di server kemungkinan belum berjalan. Hubungi yang mengurus server.</div>
+	{% endif %}
+	<form method="post" action="{% url 'ai-job-buat' %}" class="mb-2">{% csrf_token %}
+		<label for="bahasa" class="small font-weight-bold mb-1">Lian</label>
+		<select name="bahasa" id="bahasa" class="form-control mb-2">
+			{% for b in bahasa_list %}<option value="{{ b.kode }}">{{ b.nama }}</option>{% endfor %}
+		</select>
+		<div class="d-flex flex-wrap" style="gap:8px">
+			<button type="submit" name="jenis" value="ekspor" class="btn btn-dark" {% if aktif %}disabled{% endif %}><i class="fa fa-database"></i> Siapkan data</button>
+			<button type="submit" name="jenis" value="latih" class="btn btn-danger" {% if aktif %}disabled{% endif %}><i class="fa fa-magic"></i> Latih model</button>
+		</div>
+	</form>
+	<p class="small mb-0 mt-2">Siapkan data: mengumpulkan rekaman yang sudah disetujui dan bertranskripsi. Latih model: menyiapkan data lalu melatih Whisper (bisa berjam-jam). Hasil latih belum otomatis dipakai pengguna; lihat <code>docs/MELATIH_SUARA.md</code>.</p>
+
+	<h2 class="judul-langkah">Riwayat</h2>
+	{% if jobs %}
+	<ul class="list-group">
+		{% for j in jobs %}
+		<li class="list-group-item">
+			<div class="d-flex justify-content-between">
+				<strong>{{ j.get_jenis_display }} · {{ j.bahasa }}</strong>
+				<span class="badge {% if j.status == 'selesai' %}badge-success{% elif j.status == 'gagal' %}badge-danger{% elif j.status == 'berjalan' %}badge-info{% else %}badge-secondary{% endif %}">{{ j.get_status_display }}</span>
+			</div>
+			<small class="d-block">{{ j.dibuat_pada|date:"d/m/Y H:i" }}{% if j.dibuat_oleh %} · {{ j.dibuat_oleh.get_username }}{% endif %}</small>
+			{% if j.catatan %}<pre class="small mb-0 mt-1" style="white-space:pre-wrap;max-height:9rem;overflow:auto">{{ j.catatan }}</pre>{% endif %}
+		</li>
+		{% endfor %}
+	</ul>
+	{% else %}<p class="text-muted small">Belum ada pekerjaan.</p>{% endif %}
 </div>
 {% endblock %}

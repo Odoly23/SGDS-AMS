@@ -420,3 +420,101 @@ class GambarLafex(TestCase):
 				self.assertEqual(warna, 6, f'{mode}_{pose}: harus RGBA (latar transparan)')
 				ukuran.add((w, h))
 			self.assertEqual(len(ukuran), 1, f'{mode}: semua pose harus seukuran: {ukuran}')
+
+
+class PekerjaanLatih(Dasar):
+	"""Tombol 'Siapkan data' dan 'Latih model' di halaman admin: hanya mencatat; pekerja di server yang mengerjakan."""
+
+	def setUp(self):
+		super().setUp()
+		self.adm = user_grup('boss2', 'admin')
+		self.k = user_grup('kon2', 'kontributor')
+
+	def _kirim(self, jenis, bahasa='fataluku', user=None):
+		self.client.force_login(user or self.adm)
+		return self.client.post('/ai/suara/job/', {'jenis': jenis, 'bahasa': bahasa})
+
+	def test_admin_mencatat_permintaan_dan_hanya_satu_sekali(self):
+		from ai.models import JobLatihan
+		self.assertEqual(self._kirim('ekspor').status_code, 302)
+		self.assertEqual(JobLatihan.objects.get().status, 'menunggu')
+		self._kirim('latih')                                                                   # masih ada yang antre: ditolak
+		self.assertEqual(JobLatihan.objects.count(), 1)
+		self.assertContains(self.client.get('/ai/suara/'), 'disabled')
+
+	def test_jenis_dan_bahasa_tidak_valid_ditolak(self):
+		from ai.models import JobLatihan
+		self._kirim('hapus-semua')
+		self._kirim('latih', bahasa='bukan-bahasa')
+		self._kirim('latih', bahasa='en')                                                       # bahasa aplikasi, bukan bahasa daerah
+		self.assertEqual(JobLatihan.objects.count(), 0)
+
+	def test_hanya_admin_yang_bisa(self):
+		from ai.models import JobLatihan
+		for u in (self.k, user_grup('p9', 'pelajar')):
+			r = self._kirim('latih', user=u)
+			self.assertIn('Página não encontrada', r.content.decode() if r.status_code == 200 else '')
+		self.client.logout()
+		self.assertEqual(self.client.post('/ai/suara/job/', {'jenis': 'latih', 'bahasa': 'fataluku'}).status_code, 302)
+		self.assertEqual(JobLatihan.objects.count(), 0)
+
+	def test_pekerja_ekspor_selesai(self):
+		import tempfile
+		from django.core.management import call_command as cc
+		from ai.models import JobLatihan
+		self._kirim('ekspor')
+		with override_settings(BASE_DIR=tempfile.mkdtemp()):
+			cc('jalankan_latihan', sekali=True, stdout=mock.MagicMock())
+			j = JobLatihan.objects.get()
+			self.assertIn(j.status, ('selesai', 'gagal'))
+			self.assertIsNotNone(j.selesai)
+			self.assertTrue(j.catatan)
+			self.assertNotEqual(j.status, 'berjalan')
+
+	def test_pekerja_latih_berhasil_dan_gagal(self):
+		import tempfile
+		from django.core.management import call_command as cc
+		from ai.models import JobLatihan
+		self._kirim('latih')
+		with override_settings(BASE_DIR=tempfile.mkdtemp()), \
+		     mock.patch('ai.management.commands.jalankan_latihan.subprocess.run',
+		                return_value=mock.Mock(returncode=0, stdout='latih ok', stderr='')) as run:
+			cc('jalankan_latihan', sekali=True, stdout=mock.MagicMock())
+		j = JobLatihan.objects.get()
+		self.assertEqual(j.status, 'selesai', j.catatan)
+		perintah = run.call_args[0][0]
+		self.assertIn('finetune_whisper.py', ' '.join(perintah))
+		self.assertIn('--baseline', perintah)
+		self.assertIn(f'whisper-fataluku-{j.pk}', ' '.join(perintah))
+		self._kirim('latih')
+		with override_settings(BASE_DIR=tempfile.mkdtemp()), \
+		     mock.patch('ai.management.commands.jalankan_latihan.subprocess.run',
+		                return_value=mock.Mock(returncode=1, stdout='', stderr='Hanya 3 rekaman (< 200)')):
+			cc('jalankan_latihan', sekali=True, stdout=mock.MagicMock())
+		g = JobLatihan.objects.order_by('-pk').first()
+		self.assertEqual(g.status, 'gagal')
+		self.assertIn('Hanya 3 rekaman', g.catatan)                                             # alasan tampil ke admin
+
+	def test_batas_waktu_ditangani(self):
+		import subprocess
+		import tempfile
+		from django.core.management import call_command as cc
+		from ai.models import JobLatihan
+		self._kirim('latih')
+		with override_settings(BASE_DIR=tempfile.mkdtemp()), \
+		     mock.patch('ai.management.commands.jalankan_latihan.subprocess.run', side_effect=subprocess.TimeoutExpired('x', 1)):
+			cc('jalankan_latihan', sekali=True, stdout=mock.MagicMock())
+		self.assertEqual(JobLatihan.objects.get().status, 'gagal')
+		self.assertIn('batas waktu', JobLatihan.objects.get().catatan)
+
+	def test_halaman_menampilkan_riwayat_dan_peringatan_pekerja(self):
+		from datetime import timedelta
+		from django.utils import timezone
+		from ai.models import JobLatihan
+		JobLatihan.objects.create(jenis='latih', bahasa='fataluku', status='gagal', catatan='Hanya 3 rekaman')
+		self.client.force_login(self.adm)
+		self.assertIn('Hanya 3 rekaman', self.client.get('/ai/suara/').content.decode())
+		self.assertNotIn('kemungkinan belum berjalan', self.client.get('/ai/suara/').content.decode())
+		j = JobLatihan.objects.create(jenis='latih', bahasa='fataluku', status='menunggu')
+		JobLatihan.objects.filter(pk=j.pk).update(dibuat_pada=timezone.now() - timedelta(minutes=30))
+		self.assertIn('kemungkinan belum berjalan', self.client.get('/ai/suara/').content.decode())   # antre lama -> beri tahu admin

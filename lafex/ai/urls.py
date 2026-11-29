@@ -9,4 +9,5 @@ urlpatterns = [
 	path('hapus/', views.Hapus, name='ai-hapus'),
 	path('tts/', views.Tts, name='ai-tts'),
 	path('suara/', views.SuaraAdmin, name='ai-suara'),
+	path('suara/job/', views.JobBuat, name='ai-job-buat'),
 ]

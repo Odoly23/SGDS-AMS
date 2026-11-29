@@ -43,6 +43,10 @@ TEKS = {
     "account_naran_ph": dict(tet="Ex: Vicente Sousa", en="E.g. Vicente Sousa", pt="Ex.: Vicente Sousa", id="Mis. Vicente Sousa"),
     "err_name_invalid": dict(tet="Naran ne'e la loos. Uza de'it letra no espasu (2-60 karakter).", en="That name is not valid. Use letters and spaces only (2-60 characters).", pt="Nome inválido. Use apenas letras e espaços (2-60 caracteres).", id="Nama tidak valid. Pakai huruf dan spasi saja (2-60 karakter)."),
     "msg_name_saved": dict(tet="Naran rai ona.", en="Name saved.", pt="Nome guardado.", id="Nama tersimpan."),
+    # Pekerjaan latih dari halaman admin
+    "err_job_invalid": dict(tet="Pilihan la validu.", en="Invalid choice.", pt="Escolha inválida.", id="Pilihan tidak valid."),
+    "err_job_busy": dict(tet="Servisu seidauk remata. Hein uitoan.", en="A job is still running. Please wait.", pt="Ainda há um trabalho em curso. Aguarde.", id="Masih ada pekerjaan berjalan. Tunggu dulu."),
+    "msg_job_queued": dict(tet="Servisu tama ba fila.", en="Job queued.", pt="Trabalho colocado em fila.", id="Pekerjaan masuk antrean."),
     # ajukan jadi kontributor
     "apply_title": dict(tet="Sai kontributór", en="Become a contributor", pt="Tornar-se contribuinte", id="Jadi kontributor"),
     "apply_intro": dict(tet="Ita koalia lian rejionál? Ajuda AI aprende ho grava ita nia lian. Admin sei revee ita nia aplikasaun.", en="Do you speak a local language? Help the AI learn by recording your voice. An admin will review your request.", pt="Falas uma língua regional? Ajuda a IA a aprender gravando a tua voz. Um administrador vai rever o teu pedido.", id="Kamu bisa bahasa daerah? Bantu AI belajar dengan merekam suaramu. Admin akan meninjau pengajuanmu."),

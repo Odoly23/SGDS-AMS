@@ -31,3 +31,28 @@ class Giliran(models.Model):
 	def __str__(self):
 		template = '{0.user} - {0.ucapan}'
 		return template.format(self)[:60]
+
+
+class JobLatihan(models.Model):
+	"""
+	Pekerjaan ekspor/latih suara yang diminta admin dari halaman Suara & Model. Admin hanya MENCATAT permintaan;
+	pekerja di server (`manage.py jalankan_latihan`) yang mengerjakannya, supaya latih GPU yang lama tidak berjalan di dalam permintaan web.
+	"""
+	JENIS = [('ekspor', 'Siapkan data'), ('latih', 'Latih model')]
+	STATUS = [('menunggu', 'Antre'), ('berjalan', 'Berjalan'), ('selesai', 'Selesai'), ('gagal', 'Gagal')]
+	jenis = models.CharField(max_length=10, choices=JENIS)
+	bahasa = models.CharField(max_length=20)
+	status = models.CharField(max_length=10, choices=STATUS, default='menunggu', db_index=True)
+	dibuat_oleh = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='+')
+	dibuat_pada = models.DateTimeField(auto_now_add=True)
+	mulai = models.DateTimeField(null=True, blank=True)
+	selesai = models.DateTimeField(null=True, blank=True)
+	catatan = models.TextField(blank=True, help_text="Ringkasan hasil; keluaran lengkap ada di server")
+
+	class Meta:
+		ordering = ['-dibuat_pada']
+		verbose_name = "Pekerjaan suara"
+		verbose_name_plural = "Pekerjaan suara"
+
+	def __str__(self):
+		return f'{self.get_jenis_display()} {self.bahasa} ({self.status})'

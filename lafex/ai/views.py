@@ -9,17 +9,18 @@ import hashlib
 
 from django.db.models import Count, Sum
 from django.http import HttpResponse, JsonResponse
-from django.shortcuts import render
+from django.contrib import messages
+from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST
 
 from ai import llm, suara
-from ai.models import Giliran
+from ai.models import Giliran, JobLatihan
 from config.decorators import allowed_users
 from config.utils import lewat_batas_ip
 from config.user_utils import GRUP_ADMIN, SEMUA_GRUP, nama_grup, nama_tampil
-from custom.models import KarakterAI
+from custom.models import Bahasa, KarakterAI
 from users.models import Perfil
 
 BAHASA_UCAP = ('tet', 'en', 'pt', 'id')
@@ -217,6 +218,28 @@ def SuaraAdmin(request):
 		'tts': {'url': cfg['TTS_URL'], 'bahasa': cfg['TTS_BAHASA'], 'status': suara.cek(cfg['TTS_URL'])},
 		'per_bahasa': per_bahasa, 'total_menit': round(sum((b['detik'] or 0) for b in per_bahasa) / 60, 1),
 		'draf': RekamanSuara.objects.filter(sumber_transkripsi='otomatis').count(),
+		'jobs': JobLatihan.objects.select_related('dibuat_oleh')[:12],
+		'aktif': JobLatihan.objects.filter(status__in=['menunggu', 'berjalan']).exists(),
+		'bahasa_list': Bahasa.objects.filter(aktif=True, untuk_crowdsource=True),
+		'antre_lama': JobLatihan.objects.filter(status='menunggu', dibuat_pada__lt=timezone.now() - timedelta(minutes=10)).exists(),
 		'tanpa': RekamanSuara.objects.filter(status='disetujui', transkripsi='').count(),
 	}
 	return render(request, 'ai/suara_admin.html', context)
+
+
+@login_required
+@allowed_users(allowed_roles=[GRUP_ADMIN])
+@require_POST
+def JobBuat(request):
+	"""Admin menekan 'Siapkan data' atau 'Latih model'. Hanya MENCATAT permintaan; pekerja di server yang mengerjakannya."""
+	jenis = request.POST.get('jenis', '')
+	bahasa = Bahasa.objects.filter(aktif=True, untuk_crowdsource=True, kode=request.POST.get('bahasa', '')).first()
+	if jenis not in ('ekspor', 'latih') or bahasa is None:
+		messages.error(request, 'err_job_invalid')
+		return redirect('ai-suara')
+	if JobLatihan.objects.filter(status__in=['menunggu', 'berjalan']).exists():
+		messages.error(request, 'err_job_busy')                 # satu pekerjaan dalam satu waktu: GPU dan data tidak boleh bertabrakan
+		return redirect('ai-suara')
+	JobLatihan.objects.create(jenis=jenis, bahasa=bahasa.kode, dibuat_oleh=request.user)
+	messages.success(request, 'msg_job_queued')
+	return redirect('ai-suara')

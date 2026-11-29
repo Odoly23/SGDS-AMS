@@ -102,7 +102,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 SUARA_MAKS_BYTE = 2 * 1024 * 1024            # batas unggah suara crowdsource (2 MB)
 DATA_UPLOAD_MAX_MEMORY_SIZE = 3 * 1024 * 1024
-PWA_VERSI = "v17"                             # naikkan setiap berkas statis berubah (memperbarui cache offline di HP)
+PWA_VERSI = "v18"                             # naikkan setiap berkas statis berubah (memperbarui cache offline di HP)
 
 # ---------- Percakapan suara dengan AI (ai_chat) ----------
 # BACKEND: "dummy" = balasan contoh | "local" = model gratis/open-source (Gemma dll, server Ollama/llama.cpp/vLLM) | "anthropic" = model berbayar lewat API (Anda membayar per token).
@@ -168,3 +168,13 @@ if not DEBUG and not TESTING:
 	SECURE_HSTS_SECONDS = 31536000 if _https else 0
 	if BEHIND_PROXY:
 		SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+
+# ---------- Latih model dari halaman admin (dikerjakan pekerja `manage.py jalankan_latihan` di server ber-GPU) ----------
+LATIH = {
+	"MODEL": os.getenv("LATIH_MODEL", "openai/whisper-small"),   # tiny/base/small/medium; T4 gratis: small
+	"EPOCHS": float(os.getenv("LATIH_EPOCHS", "8")),
+	"TIMEOUT": int(os.getenv("LATIH_TIMEOUT", str(12 * 3600))),   # detik; latih yang lebih lama dihentikan
+	"BAHASA_TOKEN": os.getenv("LATIH_BAHASA_TOKEN", "portuguese"),
+	"PYTHON": os.getenv("LATIH_PYTHON", ""),                      # kosong = python yang menjalankan pekerja (venv dengan torch/transformers)
+}
