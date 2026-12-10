@@ -1,4 +1,10 @@
+# ============ LIMOTALK + LAFEX-AI : satu proyek ============
 Django>=5.0,<5.3
-psycopg[binary]>=3.1     # hanya jika pakai PostgreSQL (DB_ENGINE=postgres)
+djangorestframework>=3.15   # API LAFEX-AI (chat, kontribusi, poin)
 python-dotenv>=1.0
-anthropic>=2.0          # hanya jika AI_BACKEND=anthropic
+anthropic>=2.0              # hanya jika AI_BACKEND=anthropic / LLM_BACKEND=anthropic
+pypdf>=4.0                  # RAG: ekstrak teks PDF
+numpy>=1.26                 # RAG: kemiripan vektor
+langdetect>=1.0.9           # deteksi bahasa Portugis/Inggris/Indonesia (Tetun ditangani manual)
+psycopg[binary]>=3.1        # hanya jika pakai PostgreSQL (DB_ENGINE=postgres)
+# Model AI berat (torch, transformers, sentence-transformers): lihat requirements-ai.txt

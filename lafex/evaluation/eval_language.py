@@ -1,7 +1,7 @@
 """
 Evaluasi sederhana: apakah model menjawab dalam bahasa yang dipilih user?
 
-Jalankan dari folder timor_ai/:
+Jalankan dari folder lafex/:
   python evaluation/eval_language.py                # semua bahasa utama
   python evaluation/eval_language.py --langs tet por eng
 

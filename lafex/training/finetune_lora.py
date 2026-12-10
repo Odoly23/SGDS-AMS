@@ -1,8 +1,8 @@
 """
-Fine-tuning LoRA untuk Gemma 2 (2B / 9B) memakai data dari `export_finetune`.
+Fine-tuning LoRA untuk Gemma 2 (2B / 9B) memakai data dari `export_datasets_finetune`.
 
 Jalankan (butuh GPU NVIDIA 8GB+ untuk 2B; Colab/Kaggle gratis cukup):
-  python manage.py export_finetune --out training/train.jsonl
+  python manage.py export_datasets_finetune --out training/train.jsonl
   python training/finetune_lora.py --data training/train.jsonl --out training/output/lora-gemma2-2b
 
 Lalu di .env:  LLM_BACKEND=hf   LLM_LORA_PATH=training/output/lora-gemma2-2b
@@ -79,7 +79,7 @@ def main():
 
     train_ds = InstructionData(args.data, tok)
     if len(train_ds) == 0:
-        raise SystemExit("Data kosong. Jalankan export_finetune dulu (atau pakai --include-draft untuk uji).")
+        raise SystemExit("Data kosong. Jalankan export_datasets_finetune dulu (atau pakai --include-draft untuk uji).")
 
     trainer = Trainer(
         model=model,

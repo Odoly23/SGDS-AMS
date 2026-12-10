@@ -44,7 +44,7 @@ peringatan "eksperimental" untuk bahasa lokal`
 
 ### Struktur folder
 ```
-timor_ai/
+lafex/
 ├── manage.py
 ├── requirements.txt          # web + RAG
 ├── requirements-ai.txt       # torch/transformers/peft (berat)
@@ -96,7 +96,7 @@ sudo apt update && sudo apt install -y python3-venv python3-pip postgresql
 sudo -u postgres psql -c "CREATE DATABASE lafex_ai;"
 sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres';"
 
-cd SGDS-AMS/timor_ai
+cd SGDS-AMS/lafex
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env            # lalu edit isinya
@@ -104,7 +104,7 @@ cp .env.example .env            # lalu edit isinya
 ### Windows (PowerShell)
 ```powershell
 # Install Python & PostgreSQL dulu (python.org, postgresql.org), buat database "lafex_ai" lewat pgAdmin
-cd SGDS-AMS\timor_ai
+cd SGDS-AMS\lafex
 py -m venv venv
 venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -215,7 +215,7 @@ Setiap `[GAGAL]` disertai petunjuk perbaikannya. Setelah lolos: `python manage.p
 
 ### LoRA (belajar bahasa lokal)
 ```bash
-python manage.py export_finetune --out training/train.jsonl     # hanya data "verified"
+python manage.py export_datasets_finetune --out training/train.jsonl     # hanya data "verified"
 python training/finetune_lora.py --data training/train.jsonl --max-steps 20   # uji cepat dulu
 # lalu .env: LLM_LORA_PATH=training/output/lora-gemma2-2b
 ```
@@ -254,7 +254,7 @@ dengan `Chunk.objects.order_by(CosineDistance("embedding", q))[:k]`. Interface `
 ## 7. Crowdsourcing data bahasa lewat Django Admin
 
 **Prinsip:** jangan percaya satu orang; setiap kalimat melewati *draft → review → verified*.
-Hanya `verified` masuk training (`export_finetune`).
+Hanya `verified` masuk training (`export_datasets_finetune`).
 
 **Peran** (jalankan `python manage.py setup_groups`, lalu Admin > Users > centang *Staff status* + pilih grup):
 - **Kontributor** (guru, mahasiswa UNTL, tokoh masyarakat): menambah Terjemahan; status otomatis *draft*.
@@ -354,7 +354,7 @@ Pilihan bahasa jawaban (Tetun, Portugis, Inggris, Indonesia, atau bahasa daerah)
 | Jumlah kalimat terverifikasi per bahasa | Yang bisa dilakukan |
 |---|---|
 | 0 - 500 | Memori terjemahan + contoh di prompt (sudah ada). Cukup untuk sapaan dan frasa dasar. |
-| 500 - 5.000 | LoRA pada Gemma (`export_finetune`), atau fine-tune model terjemahan yang sudah ada untuk bahasa mirip. Pola kalimat sederhana mulai benar. |
+| 500 - 5.000 | LoRA pada Gemma (`export_datasets_finetune`), atau fine-tune model terjemahan yang sudah ada untuk bahasa mirip. Pola kalimat sederhana mulai benar. |
 | 5.000+ | Model terjemahan khusus per bahasa; evaluasi resmi dengan penutur asli. Suara (pengenalan/pembuatan ucapan) adalah proyek terpisah yang butuh rekaman audio, bukan hanya teks. |
 
 Batas angka di tabel adalah patokan kasar untuk perencanaan, bukan jaminan kualitas.
@@ -384,6 +384,6 @@ Hadiah dibayar sekali per terjemahan dan hanya setelah reviewer manusia memverif
 2. Mulai dari **satu bahasa** (mis. Mambae atau Makasae, penutur terbanyak) dan 100 kalimat seed. Target mingguan, mis. 50 kalimat terverifikasi.
 3. Undang kontributor lewat sekolah, paroki, radio komunitas, grup WhatsApp/Facebook. Kontributor tidak perlu staf Admin; cukup daftar akun biasa.
 4. Pantau Admin > Terjemahan (filter bahasa/status) dan laporan poin di Admin > Transaksi poin (jenis *Hadiah kontribusi*).
-5. Bila 500+ kalimat terverifikasi: `export_finetune` lalu latih LoRA (bagian 5B) dan bandingkan skor sebelum/sesudah.
+5. Bila 500+ kalimat terverifikasi: `export_datasets_finetune` lalu latih LoRA (bagian 5B) dan bandingkan skor sebelum/sesudah.
 
 **Belum ada:** rekaman suara/audio, pembuktian identitas penutur, notifikasi ke reviewer, dan penambahan kalimat baru oleh user biasa (kalimat baru ditambah admin lewat Admin > Kalimat atau impor CSV). Saya bisa menambahkannya bertahap.

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LIMOTALK · LAFEX-AI{% endblock %}</title>
+  {# Tailwind lewat CDN: cukup untuk tahap awal. Untuk produksi, build Tailwind CLI. #}
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+  <nav class="bg-red-700 text-white">
+    <div class="max-w-6xl mx-auto px-3 py-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+      <a href="{% url 'home' %}" class="font-black tracking-wide text-base">LIM<span class="text-yellow-300">OTALK</span></a>
+      <a href="{% url 'belajar-list' %}" class="hover:underline">Belajar</a>
+      <a href="{% url 'ai-chat' %}" class="hover:underline">Bicara suara</a>
+      <a href="{% url 'chat-page' %}" class="hover:underline">Chat teks</a>
+      <a href="{% url 'contribute-page' %}" class="hover:underline">Bantu terjemahan</a>
+      {% if user.is_staff %}<a href="/admin/" class="hover:underline">Admin</a>{% endif %}
+      <span class="ml-auto"></span>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="underline">Keluar</button></form>
+      {% else %}
+        <a href="{% url 'login' %}" class="font-bold underline">Masuk</a>
+      {% endif %}
+    </div>
+  </nav>
+  {% block body %}{% endblock %}
+</body>
+</html>

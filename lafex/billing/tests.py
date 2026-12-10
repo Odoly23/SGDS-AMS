@@ -206,30 +206,29 @@ class AnthropicBackendTests(TestCase):
 
 
 class AuthPagesTests(TestCase):
-    def test_login_and_signup_pages(self):
-        for url in ("/accounts/login/", "/accounts/signup/"):
-            r = self.client.get(url)
-            self.assertEqual(r.status_code, 200, url)
-            self.assertNotContains(r, "Facebook")   # tombol disembunyikan bila kunci belum diisi
-
-    def test_facebook_button_when_configured(self):
-        from django.conf import settings
-
-        prov = {"facebook": {**settings.SOCIALACCOUNT_PROVIDERS["facebook"], "APP": {"client_id": "123", "secret": "abc", "key": ""}}}
-        with override_settings(FACEBOOK_ENABLED=True, SOCIALACCOUNT_PROVIDERS=prov):
-            r = self.client.get("/accounts/login/")
-        self.assertContains(r, "Lanjut dengan Facebook")
-        self.assertContains(r, "/accounts/facebook/login/")
-
-    def test_email_signup_requires_verification(self):
-        r = self.client.post("/accounts/signup/", {"email": "baru@example.com", "password1": "Sandi-Kuat-123", "password2": "Sandi-Kuat-123"})
-        self.assertEqual(r.status_code, 302)
-        self.assertEqual(len(mail.outbox), 1)
-        self.assertIn("baru@example.com", mail.outbox[0].to)
-        r = self.client.post("/accounts/login/", {"login": "baru@example.com", "password": "Sandi-Kuat-123"})
-        self.assertNotEqual(self.client.get("/").status_code, 200)   # belum verifikasi -> belum bisa masuk
+    """Login memakai sistem LIMOTALK (email/HP + kata sandi). Halaman chat hanya untuk yang sudah masuk."""
 
     def test_chat_page_requires_login(self):
-        r = self.client.get("/")
+        r = self.client.get("/chat/")
         self.assertEqual(r.status_code, 302)
-        self.assertIn("/accounts/login/", r["Location"])
+        self.assertIn("/login/", r["Location"])
+
+    def test_login_page_terbuka_tanpa_facebook(self):
+        r = self.client.get("/login/")
+        self.assertEqual(r.status_code, 200)
+        self.assertNotContains(r, "Facebook")
+
+    def test_daftar_langsung_bisa_chat_tanpa_verifikasi_email(self):
+        r = self.client.post("/users/register/", {"kontak": "baru@example.com", "password1": "Sandi-Kuat-123", "password2": "Sandi-Kuat-123"})
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(self.client.get("/chat/").status_code, 200)
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_halaman_chat_punya_tombol_keluar_yang_benar(self):
+        from django.contrib.auth.models import User
+        u = User.objects.create_user("chat1@example.com", email="chat1@example.com", password="Sandi-Kuat-123")
+        self.client.force_login(u)
+        r = self.client.get("/chat/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, 'action="/logout/"')
+

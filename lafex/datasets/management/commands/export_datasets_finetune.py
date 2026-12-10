@@ -1,7 +1,7 @@
 """
 Ekspor terjemahan TERVERIFIKASI ke format JSONL untuk fine-tuning LoRA.
 
-  python manage.py export_finetune --out training/train.jsonl
+  python manage.py export_datasets_finetune --out training/train.jsonl
 
 Setiap pasangan (A -> B) untuk semua kombinasi bahasa dari satu Phrase dibuat jadi satu contoh
 instruksi. Contoh: "Terjemahkan dari Tetun ke Portugis: Bondia!" -> "Bom dia!"

@@ -14,6 +14,10 @@ urlpatterns = [
 	path("api/lafex-chat/", ai_views.LafexChat, name="lafex-chat"),
 	path("crowdsource/", include("crowdsource.urls")),
 	path("report/", include("report.urls")),
+	# LAFEX-AI: chat teks + terjemahan (/chat/, /api/...), kontribusi terjemahan (/kontribusi/, /api/contribute/...), saldo poin (/api/wallet/)
+	path("", include("chat.urls")),
+	path("", include("datasets.urls")),
+	path("", include("billing.urls")),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 handler403 = "main.views.error_403"

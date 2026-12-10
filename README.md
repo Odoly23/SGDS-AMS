@@ -1,6 +1,8 @@
-# SGDS-AMS
+# SGDS-AMS — LIMOTALK
 
-Repo ini berisi dua proyek Django yang terpisah:
+Satu proyek Django (`lafex/`) yang berisi dua bagian:
 
-- [`lafex/`](lafex/README.md): **LAFEX (Lafaek Exploration)**, aplikasi belajar bahasa Timor-Leste (mobile first, PWA, suara, karakter AI, crowdsource).
-- [`timor_ai/`](timor_ai/README.md): **LAFEX-AI**, chatbot/penerjemah bahasa daerah berbasis RAG + LoRA dengan poin prabayar.
+- **LIMOTALK** — aplikasi belajar bahasa Timor-Leste: belajar per level, bicara dengan karakter AI (Video Call), bantu AI belajar lewat rekaman suara. Dokumentasi: [`lafex/README.md`](lafex/README.md).
+- **LAFEX-AI** — chat teks dan terjemahan, RAG dari dokumen lokal, saldo poin prabayar, dan kontribusi terjemahan. Dokumentasi: [`lafex/docs/LAFEX-AI.md`](lafex/docs/LAFEX-AI.md).
+
+Menjalankan: lihat `lafex/README.md`. Tes: `cd lafex && python manage.py test`.

@@ -19,7 +19,7 @@ Alternatif: `llama-server` (llama.cpp), vLLM, LM Studio, atau layanan dengan kuo
 ```bash
 python manage.py export_finetune --out train.jsonl      # hanya kalimat berstatus "terverifikasi"
 ```
-Latih dengan skrip LoRA (mis. `../timor_ai/training/finetune_lora.py` atau Unsloth/TRL di Colab/Kaggle gratis),
+Latih dengan skrip LoRA (mis. `training/finetune_lora.py` atau Unsloth/TRL di Colab/Kaggle gratis),
 gabungkan adapter ke model, ubah ke GGUF, lalu daftarkan di Ollama (`ollama create lafex-gemma -f Modelfile`) dan set `LOCAL_LLM_MODEL=lafex-gemma`.
 
 ## Peringatan jujur

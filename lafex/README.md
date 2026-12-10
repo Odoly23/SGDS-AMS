@@ -4,8 +4,8 @@
 Maskotnya **lafaek** (buaya, dalam bahasa Tetun). Django + HTML + CSS + JavaScript, mobile first, bisa dipasang di layar utama HP (PWA).
 Struktur folder, gaya models/views, dekorator, `layout.html`, `navbar.html` dan menu mengikuti proyek **SJDF**.
 
-> Repo ini berisi dua proyek: **`lafex/`** (aplikasi belajar, README ini) dan **`timor_ai/`** (LAFEX-AI: chatbot/penerjemah berbasis RAG + Gemma/API
-> dengan poin prabayar). Keduanya terpisah dan bisa dijalankan sendiri-sendiri.
+> Satu proyek, dua bagian: aplikasi belajar **LIMOTALK** dan **LAFEX-AI** (chat teks, terjemahan, RAG, poin prabayar).
+> LAFEX-AI dijelaskan di `docs/LAFEX-AI.md`. Keduanya memakai login, database, dan admin yang sama.
 
 ## Struktur folder
 
