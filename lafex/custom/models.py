@@ -1,6 +1,6 @@
 from django.db import models
 
-# Data master (pilihan/lookup) LAFEX. Mirip app `custom` di SJDF.
+# Data master (pilihan/lookup) LIMOTALK. Mirip app `custom` di SJDF.
 # Teks yang tampil ke user disimpan 4 kolom (_tet, _en, _pt, _id); bahasa daerah TIDAK jadi kolom,
 # melainkan lewat crowdsource.RekamanSuara.
 

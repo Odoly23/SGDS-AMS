@@ -1,4 +1,4 @@
-/* LAFEX - perekam suara di browser (MediaRecorder). Dipakai halaman Belajar ("Grava ha'u", TIDAK diunggah)
+/* LIMOTALK - perekam suara di browser (MediaRecorder). Dipakai halaman Belajar ("Grava ha'u", TIDAK diunggah)
    dan Crowdsource (diunggah setelah user menekan Haruka).
    Catatan: mikrofon hanya bisa dipakai di HTTPS atau localhost. */
 (function () {

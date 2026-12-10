@@ -4,9 +4,9 @@
 	<nav class="main-navbar" aria-label="Menu">
 		<div class="container">
 			{% if user.is_authenticated %}
-				<a class="brand" href="{% url 'home' %}" aria-label="LAFEX"><img src="{% static 'main/images/lafaek.svg' %}" alt=""><span>LAF<b>EX</b></span></a>
+				<a class="brand" href="{% url 'home' %}" aria-label="LIMOTALK"><img src="{% static 'main/images/lafaek.svg' %}" alt=""><span>LIM<b>OTALK</b></span></a>
 			{% else %}
-				<a class="brand" href="{% url 'login' %}" aria-label="LAFEX"><img src="{% static 'main/images/lafaek.svg' %}" alt=""><span>LAF<b>EX</b></span></a>
+				<a class="brand" href="{% url 'login' %}" aria-label="LIMOTALK"><img src="{% static 'main/images/lafaek.svg' %}" alt=""><span>LIM<b>OTALK</b></span></a>
 			{% endif %}
 
 			{% if user.is_authenticated %}

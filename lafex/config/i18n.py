@@ -10,8 +10,8 @@ Dengan begitu ganti bahasa = 1 klik, tanpa memuat ulang halaman, dan tetap jalan
 KODE = ("tet", "en", "pt", "id")
 
 TEKS = {
-    "app_name": dict(tet="LAFEX", en="LAFEX", pt="LAFEX", id="LAFEX"),
-    "app_tagline": dict(tet="Lafaek Exploration", en="Lafaek Exploration", pt="Lafaek Exploration", id="Lafaek Exploration"),
+    "app_name": dict(tet="LIMOTALK", en="LIMOTALK", pt="LIMOTALK", id="LIMOTALK"),
+    "app_tagline": dict(tet="Aprende lian Timor-Leste", en="Learn Timor-Leste languages", pt="Aprende as línguas de Timor-Leste", id="Belajar bahasa Timor-Leste"),
     "skip": dict(tet="Ba konteúdu", en="Skip to content", pt="Saltar para o conteúdo", id="Lompat ke isi"),
     "lang_label": dict(tet="Lian", en="Language", pt="Língua", id="Bahasa"),
     # navigasi bawah
@@ -19,7 +19,7 @@ TEKS = {
     "nav_learn": dict(tet="Aprende", en="Learn", pt="Aprender", id="Belajar"),
     "nav_talk": dict(tet="Ko'alia", en="Talk", pt="Falar", id="Bicara"),
     "nav_help": dict(tet="Ajuda AI", en="Help AI", pt="Ajudar IA", id="Bantu AI"),
-    "call_link": dict(tet="Telefone ho LAFEX (video call, bebas liman)", en="Call LAFEX (video call, hands-free)", pt="Ligar ao LAFEX (videochamada, mãos livres)", id="Telepon LAFEX (video call, tanpa klik)"),
+    "call_link": dict(tet="Telefone ho LIMOTALK (video call, bebas liman)", en="Call LIMOTALK (video call, hands-free)", pt="Ligar ao LIMOTALK (videochamada, mãos livres)", id="Telepon LIMOTALK (video call, tanpa klik)"),
     # Whisper / XTTS
     "stt_btn": dict(tet="Whisper (draf)", en="Whisper (draft)", pt="Whisper (rascunho)", id="Whisper (draf)"),
     "stt_all": dict(tet="Whisper ba hotu ne'ebé hein", en="Whisper for all waiting", pt="Whisper para todos pendentes", id="Whisper untuk semua yang menunggu"),
@@ -39,7 +39,7 @@ TEKS = {
     # Naran (nama)
     "reg_naran_hint": dict(tet="Naran ita nian: opsionál. Se uza email no la hakerek, ami hamosu husi email.", en="Your name is optional. If you use an email and leave it empty, we make it from the email.", pt="O nome é opcional. Se usar email e deixar vazio, criamos a partir do email.", id="Nama boleh dikosongkan. Kalau pakai email dan dikosongkan, kami buat dari email."),
     "account_naran": dict(tet="Naran", en="Name", pt="Nome", id="Nama"),
-    "account_naran_help": dict(tet="LAFEX sei salúta ita ho naran ne'e. Hakerek naran no apelidu (ex: Maria da Costa).", en="LAFEX greets you with this name. Write first and last name (e.g. Maria da Costa).", pt="O LAFEX cumprimenta-o com este nome. Escreva nome e apelido (ex.: Maria da Costa).", id="LAFEX menyapamu dengan nama ini. Tulis nama depan dan belakang (mis. Maria da Costa)."),
+    "account_naran_help": dict(tet="LIMOTALK sei salúta ita ho naran ne'e. Hakerek naran no apelidu (ex: Maria da Costa).", en="LIMOTALK greets you with this name. Write first and last name (e.g. Maria da Costa).", pt="O LIMOTALK cumprimenta-o com este nome. Escreva nome e apelido (ex.: Maria da Costa).", id="LIMOTALK menyapamu dengan nama ini. Tulis nama depan dan belakang (mis. Maria da Costa)."),
     "account_naran_ph": dict(tet="Ex: Vicente Sousa", en="E.g. Vicente Sousa", pt="Ex.: Vicente Sousa", id="Mis. Vicente Sousa"),
     "err_name_invalid": dict(tet="Naran ne'e la loos. Uza de'it letra no espasu (2-60 karakter).", en="That name is not valid. Use letters and spaces only (2-60 characters).", pt="Nome inválido. Use apenas letras e espaços (2-60 caracteres).", id="Nama tidak valid. Pakai huruf dan spasi saja (2-60 karakter)."),
     "msg_name_saved": dict(tet="Naran rai ona.", en="Name saved.", pt="Nome guardado.", id="Nama tersimpan."),
@@ -153,7 +153,7 @@ TEKS = {
     "guest_hint": dict(tet="Koko uluk, la presiza regista", en="Try it first, no sign-up needed",
                        pt="Experimenta primeiro, sem registo", id="Coba dulu, tidak perlu daftar"),
     "logout_title": dict(tet="Obrigadu! To'o tan", en="Thank you! See you soon", pt="Obrigado! Até breve", id="Terima kasih! Sampai jumpa"),
-    "logout_text": dict(tet="Ita sai ona husi LAFEX.", en="You have left LAFEX.", pt="Saíste do LAFEX.", id="Kamu sudah keluar dari LAFEX."),
+    "logout_text": dict(tet="Ita sai ona husi LIMOTALK.", en="You have left LIMOTALK.", pt="Saíste do LIMOTALK.", id="Kamu sudah keluar dari LIMOTALK."),
     # ---- "Kamu siapa?" ----
     "role_title": dict(tet="Ita nain sé?", en="Who are you?", pt="Quem és tu?", id="Kamu siapa?"),
     "role_anak": dict(tet="Labarik eskola", en="School student", pt="Aluno", id="Anak sekolah"),

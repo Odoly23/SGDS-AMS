@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Fine-tune Whisper dengan data crowdsource LAFEX (Tetun / bahasa daerah).
+Fine-tune Whisper dengan data crowdsource LIMOTALK (Tetun / bahasa daerah).
 
 Masukan  : folder hasil `python manage.py export_suara`  ->  <DATA>/train.jsonl + <DATA>/wavs/*.wav (16 kHz mono)
            (hanya rekaman DISETUJUI dengan transkripsi dari kontributor/admin; draf Whisper tidak ikut)
@@ -222,7 +222,7 @@ def jalankan(args):
 
 
 def main():
-	a = argparse.ArgumentParser(description='Fine-tune Whisper dengan data LAFEX (hasil export_suara).')
+	a = argparse.ArgumentParser(description='Fine-tune Whisper dengan data LIMOTALK (hasil export_suara).')
 	a.add_argument('--data', required=True, help='folder berisi train.jsonl dan wavs/ (mis. data_suara/whisper)')
 	a.add_argument('--out', required=True)
 	a.add_argument('--model', default='openai/whisper-small', help='tiny/base/small/medium. T4 gratis: small (atau medium dengan --lora)')

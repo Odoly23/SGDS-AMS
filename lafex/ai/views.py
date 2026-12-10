@@ -108,7 +108,7 @@ def Bicara(request):
 	return JsonResponse({'ok': True, **_baris(g), 'sisa': sisa})
 
 
-# ---------------------------------------------------------------- Video call (panggilan suara dengan LAFEX)
+# ---------------------------------------------------------------- Video call (panggilan suara dengan LIMOTALK)
 # Mode panggilan -> karakter yang sudah ada + tambahan perintah. Tambahan ditulis di SERVER, bukan diterima dari browser.
 MODE_PANGGILAN = {
 	'preman': ('preman', "MODE PANGGILAN: bicara gaul dan santai, seperti teman. Tetap sopan, tidak kasar."),
@@ -123,7 +123,7 @@ BAHASA_VC = {'tetun': 'tet', 'portugues': 'pt', 'inggris': 'en', 'indonesia': 'i
 @allowed_users(allowed_roles=SEMUA_GRUP)
 @ensure_csrf_cookie
 def VideoCall(request):
-	"""Layar panggilan LAFEX. TANPA pilihan apa pun: bahasa, topik, dan mode sudah dipilih di halaman Siswa dan datang lewat URL
+	"""Layar panggilan LIMOTALK. TANPA pilihan apa pun: bahasa, topik, dan mode sudah dipilih di halaman Siswa dan datang lewat URL
 	(?mode=preman&bahasa=tetun&topik=bebas). Mikrofon menyala otomatis."""
 	return render(request, 'ai/video_call.html', {
 		'maks_teks': settings.AI['MAKS_TEKS'], 'demo': settings.AI['BACKEND'] == 'dummy', 'xtts': suara.tts_siap(),

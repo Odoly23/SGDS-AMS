@@ -1,4 +1,4 @@
-"""Pengaturan LAFEX. Nilai rahasia dibaca dari file .env."""
+"""Pengaturan LIMOTALK. Nilai rahasia dibaca dari file .env."""
 import os
 import sys
 from pathlib import Path
@@ -27,7 +27,7 @@ INSTALLED_APPS = [
 	"django.contrib.sessions",
 	"django.contrib.messages",
 	"django.contrib.staticfiles",
-	# app LAFEX (struktur mengikuti SJDF)
+	# app LIMOTALK (struktur mengikuti SJDF)
 	"config",
 	"custom",
 	"main",
@@ -102,7 +102,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 SUARA_MAKS_BYTE = 2 * 1024 * 1024            # batas unggah suara crowdsource (2 MB)
 DATA_UPLOAD_MAX_MEMORY_SIZE = 3 * 1024 * 1024
-PWA_VERSI = "v18"                             # naikkan setiap berkas statis berubah (memperbarui cache offline di HP)
+PWA_VERSI = "v19"                             # naikkan setiap berkas statis berubah (memperbarui cache offline di HP)
 
 # ---------- Percakapan suara dengan AI (ai_chat) ----------
 # BACKEND: "dummy" = balasan contoh | "local" = model gratis/open-source (Gemma dll, server Ollama/llama.cpp/vLLM) | "anthropic" = model berbayar lewat API (Anda membayar per token).
@@ -145,7 +145,7 @@ SUARA = {
 }
 
 # 1 = pelajar yang masuk dialihkan langsung ke /video-call/ (tanpa halaman Siswa). BAWAAN 0: siswa memilih materi di halaman Siswa,
-# lalu menekan "Bicara dengan LAFEX" (satu klik) ke /video-call/?mode=..&bahasa=..&topik=.. .
+# lalu menekan "Bicara dengan LIMOTALK" (satu klik) ke /video-call/?mode=..&bahasa=..&topik=.. .
 HOME_LANGSUNG_BICARA = os.getenv("HOME_LANGSUNG_BICARA", "0") == "1"
 
 # Di belakang nginx/proxy: alamat klien dibaca dari X-Forwarded-For (entri TERAKHIR, yang ditambahkan proxy kita; entri awal bisa dipalsukan klien).

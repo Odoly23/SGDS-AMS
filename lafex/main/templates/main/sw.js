@@ -1,4 +1,4 @@
-{% load static %}/* Service worker LAFEX: membuat halaman yang sudah dibuka tetap bisa dipakai tanpa internet. */
+{% load static %}/* Service worker LIMOTALK: membuat halaman yang sudah dibuka tetap bisa dipakai tanpa internet. */
 // Dua cache terpisah: STATIK (CSS/JS/gambar, aman) dan HALAMAN (HTML, bisa memuat progres user -> dihapus saat logout)
 const STATIK = "lafex-statik-{{ versi }}";
 const HALAMAN = "lafex-halaman-{{ versi }}";

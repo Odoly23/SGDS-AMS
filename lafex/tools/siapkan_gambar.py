@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Siapkan gambar maskot LAFEX untuk halaman Video Call: latar putih -> transparan, semua pose dipotong dengan KOTAK YANG SAMA
-(supaya LAFEX tidak "melompat" saat pose berganti), diperkecil, lalu disimpan sebagai <mode>_<pose>.png.
+Siapkan gambar maskot LIMOTALK untuk halaman Video Call: latar putih -> transparan, semua pose dipotong dengan KOTAK YANG SAMA
+(supaya LIMOTALK tidak "melompat" saat pose berganti), diperkecil, lalu disimpan sebagai <mode>_<pose>.png.
 
 Contoh:
   python tools/siapkan_gambar.py --mode preman --out ai/static/img/lafex \

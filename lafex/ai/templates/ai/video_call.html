@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#C8201A">
-<title>LAFEX - Video Call</title>
+<title>LIMOTALK - Video Call</title>
 <link rel="icon" type="image/png" href="{% static 'main/icons/icon-192.png' %}">
 <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
 <style>
-	/* Warna & huruf LAFEX dari main.css (--navy merah, --navy-dk hitam, --kuning, --kain krem). Layar penuh, tanpa navbar. */
+	/* Warna & huruf LIMOTALK dari main.css (--navy merah, --navy-dk hitam, --kuning, --kain krem). Layar penuh, tanpa navbar. */
 	html, body { height: 100%; overflow: hidden; }
 	body { padding-top: 0; background: var(--navy-dk); }
 	button { font: inherit; color: inherit; cursor: pointer; border: 0; }
@@ -23,7 +23,7 @@
 	.vc-poin { background: var(--kuning); color: var(--navy-dk); border-radius: 12px; padding: 8px 12px; font-weight: 900; font-size: 15px; white-space: nowrap; }
 	.vc-info { text-align: center; font-weight: 800; font-size: 12px; opacity: .92; margin-top: 2px; pointer-events: none; user-select: none; }
 
-	/* Tengah: video LAFEX besar (hanya gambar PNG milik Anda) */
+	/* Tengah: video LIMOTALK besar (hanya gambar PNG milik Anda) */
 	.vc-stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: var(--kuning) radial-gradient(circle at 50% 35%, #ffe08a, var(--kuning) 70%); }
 	#lafex-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 30%; }
 
@@ -87,9 +87,9 @@
 	</div>
 
 	<div class="vc-stage">
-		<div class="st st-siap" id="status" role="status" aria-live="polite">LAFEX Siap</div>
+		<div class="st st-siap" id="status" role="status" aria-live="polite">LIMOTALK Siap</div>
 		{% if demo %}<div class="vc-demo">demo</div>{% endif %}
-		<img id="lafex-img" alt="LAFEX">
+		<img id="lafex-img" alt="LIMOTALK">
 
 		<div class="vc-sub" aria-live="polite">
 			<div id="baris-siswa"></div>
@@ -155,7 +155,7 @@
 	var MAKS_TEKS = parseInt(B.maksTeks, 10) || 500;
 	var JEDA_MS = 2000;                                                 // siswa diam 2 detik = selesai bicara
 
-	// Gambar LAFEX milik Anda. Tidak ada gambar lain di halaman ini.
+	// Gambar LIMOTALK milik Anda. Tidak ada gambar lain di halaman ini.
 	var GAMBAR = {
 		preman:       { diam: "preman_diam.png", ngomong: "preman_ngomong.png", jempol: "preman_jempol.png", mikir: "preman_mikir.png" },
 		pintar:       { diam: "pintar_diam.png", ngomong: "pintar_ngomong.png", jempol: "pintar_jempol.png", mikir: "pintar_mikir.png" },
@@ -168,15 +168,15 @@
 
 	// Sapaan awal per mode: teks PERSIS, hanya {NAMA} yang diganti (nama pengguna yang login, huruf besar).
 	var SAPAAN = {
-		preman:       "BOMDIA PRESIJA, MAUN LAFEX PREMAN BONITU AJUDA! {NAMA}! Oinsa? Mai ko'alia!",
-		pintar:       "BOMDIA PRESIJA, MAUN LAFEX AJUDA! {NAMA}! Mai aprende hamutuk!",
-		professional: "BOMDIA, MAUN LAFEX PREMAN BONITU AJUDA Sr./a {NAMA}! Diak ka lae? Mai ko'alia ho profesional."
+		preman:       "BOMDIA PRESIJA, MAUN LIMOTALK PREMAN BONITU AJUDA! {NAMA}! Oinsa? Mai ko'alia!",
+		pintar:       "BOMDIA PRESIJA, MAUN LIMOTALK AJUDA! {NAMA}! Mai aprende hamutuk!",
+		professional: "BOMDIA, MAUN LIMOTALK PREMAN BONITU AJUDA Sr./a {NAMA}! Diak ka lae? Mai ko'alia ho profesional."
 	};
 	var NAMA_BAWAAN = "Maun / Mana";                       // bila nama tidak ketemu
 	var JEDA_SAPA_MS = 1000;                               // sapaan muncul 1 detik setelah halaman dibuka
 	var TIDAK_JELAS = { tetun: "Hau la rona ho diak, bele ko'alia fali?", portugues: "Não ouvi bem, pode falar outra vez?", inggris: "I didn't hear well, can you say it again?", indonesia: "Aku kurang dengar, bisa bicara lagi?" };
 	var STATUS = {
-		ngomong: "LAFEX Lagi Ngomong...", dengar: "LAFEX Lagi Dengerin... Ko'alia took!", mikir: "LAFEX Lagi Mikir...", siap: "LAFEX Siap"
+		ngomong: "LIMOTALK Lagi Ngomong...", dengar: "LIMOTALK Lagi Dengerin... Ko'alia took!", mikir: "LIMOTALK Lagi Mikir...", siap: "LIMOTALK Siap"
 	};
 	var T = {
 		galat: "Ups, koneksi bermasalah. Koko fali! / Coba lagi ya.", laju: "Pelan-pelan ya, tunggu sebentar... / Hein uitoan.",
@@ -219,15 +219,15 @@
 	try { poin = parseInt(localStorage.getItem("lafex_vc_poin"), 10) || 0; } catch (e) { /* abaikan */ }
 
 	var status = "siap", fase = "jalan";                 // fase: jalan | selesai (jatah habis)
-	var sibuk = false;                                    // LAFEX sedang memproses / bicara (mikrofon tidak boleh mendengar)
+	var sibuk = false;                                    // LIMOTALK sedang memproses / bicara (mikrofon tidak boleh mendengar)
 	var micAktif = true, izinDitolak = false;
-	var terakhir = "", terakhirBahasa = "tetun", terakhirSuara = "";          // jawaban terakhir LAFEX (untuk tombol Ulangi)
+	var terakhir = "", terakhirBahasa = "tetun", terakhirSuara = "";          // jawaban terakhir LIMOTALK (untuk tombol Ulangi)
 	var mulutTimer = null, mulutBuka = false, jempolAktif = false, jempolTimer = null;
 	var mulaiAt = Date.now(), wake = null, aksiYa = null;
 
 	var img = $("lafex-img");
 
-	// ---------------------------------------------------------------- GAMBAR LAFEX
+	// ---------------------------------------------------------------- GAMBAR LIMOTALK
 	function url(p) { return IMG_BASE + GAMBAR[mode][p]; }
 	function tampilGambar(p) { var s = url(p); if (img.getAttribute("src") !== s) img.setAttribute("src", s); }
 	img.onerror = function () {                           // file tidak ketemu: pakai diam.png; bila diam.png juga tidak ada, kosong (tanpa gambar lain)
@@ -262,7 +262,7 @@
 	function tambahPoin(n) { poin += n; tampilPoin(); try { localStorage.setItem("lafex_vc_poin", String(poin)); } catch (e) { /* abaikan */ } }
 	function lapis(id, ya) { $(id).classList.toggle("ada", !!ya); }
 
-	// ---------------------------------------------------------------- SUARA LAFEX (XTTS bila ada, lalu suara browser), pitch normal 1.0
+	// ---------------------------------------------------------------- SUARA LIMOTALK (XTTS bila ada, lalu suara browser), pitch normal 1.0
 	var TTS = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
 	function pilihSuara(kode) {
 		if (!TTS) return null;
@@ -396,7 +396,7 @@
 		.then(function () { sibuk = false; if (fase === "jalan") { setStatus("siap"); dengar(); } });
 	}
 
-	function tanggapi(d) {                                // jawaban LAFEX + koreksi; benar -> jempol 2 detik
+	function tanggapi(d) {                                // jawaban LIMOTALK + koreksi; benar -> jempol 2 detik
 		if (fase !== "jalan") return Promise.resolve();
 		if (d && d.ok && d.jawaban) {
 			var benar = d.benar === true, jawaban = d.jawaban;
@@ -421,7 +421,7 @@
 	function lepasLayar() { try { if (wake) wake.release(); } catch (e) { /* abaikan */ } wake = null; }
 
 	function teksSapaan() { return SAPAAN[mode].replace("{NAMA}", namaUser.toUpperCase()); }
-	function sapa(dariKetuk) {                            // sapaan awal SATU kali: LAFEX menyebut nama pengguna, lalu mikrofon menyala sendiri
+	function sapa(dariKetuk) {                            // sapaan awal SATU kali: LIMOTALK menyebut nama pengguna, lalu mikrofon menyala sendiri
 		if (sudahMenyapa) { dengar(); return; }
 		sudahMenyapa = true;
 		var teks = teksSapaan();
@@ -491,7 +491,7 @@
 	tahanLayar();
 	// Minta izin mikrofon SEKARANG (kotak izin muncul saat sapaan berlangsung), lalu langsung dilepas: pengenalan suara menyala sendiri setelah sapaan.
 	try { if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) { st.getTracks().forEach(function (t) { t.stop(); }); }, function () { /* ditangani saat pengenalan suara mulai */ }); } catch (e) { /* abaikan */ }
-	setTimeout(function () { sapa(false); }, JEDA_SAPA_MS);   // 1 detik setelah halaman dibuka: LAFEX menyapa dengan nama, lalu mikrofon menyala, siswa tinggal bicara
+	setTimeout(function () { sapa(false); }, JEDA_SAPA_MS);   // 1 detik setelah halaman dibuka: LIMOTALK menyapa dengan nama, lalu mikrofon menyala, siswa tinggal bicara
 })();
 </script>
 </body>

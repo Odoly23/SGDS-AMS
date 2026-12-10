@@ -23,7 +23,7 @@ GERAK_BAWAAN = {'preman': 'jempol', 'sopan': 'senyum', 'profesional': 'angguk'}
 NAMA_BAHASA = {'tet': 'Tetun', 'en': 'English', 'pt': 'Português', 'id': 'Bahasa Indonesia'}
 
 ATURAN = """
-PERAN KAMU di aplikasi "LAFEX" (Lafaek Exploration): teman bicara lewat SUARA untuk belajar bahasa Tetun (Timor-Leste).
+PERAN KAMU di aplikasi "LIMOTALK": teman bicara lewat SUARA untuk belajar bahasa Tetun (Timor-Leste).
 Pengguna berbicara ke mikrofon; teks yang kamu terima adalah hasil pengenalan suara dan SERING salah dengar atau tidak sempurna.
 Pahami maksudnya; jangan mempermasalahkan salah dengar.
 

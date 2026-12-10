@@ -109,7 +109,7 @@ class HalamanDanMenu(Dasar):
 	def test_halaman_galat_dan_500_mandiri(self):
 		self.assertEqual(self.client.get('/tidak-ada/').status_code, 404)
 		from django.template.loader import render_to_string
-		self.assertIn('LAFEX', render_to_string('home/500.html'))
+		self.assertIn('LIMOTALK', render_to_string('home/500.html'))
 
 
 class LoginTamu(Dasar):
@@ -183,7 +183,7 @@ class Pwa(Dasar):
 		r = self.client.get('/manifest.webmanifest')
 		self.assertEqual(r['Content-Type'], 'application/manifest+json')
 		m = json.loads(r.content)
-		self.assertEqual((m['display'], m['name']), ('standalone', 'LAFEX - Lafaek Exploration'))
+		self.assertEqual((m['display'], m['name']), ('standalone', 'LIMOTALK'))
 		self.assertTrue(any(i.get('purpose') == 'maskable' for i in m['icons']))
 		sw = self.client.get('/sw.js')
 		self.assertEqual(sw['Service-Worker-Allowed'], '/')
@@ -268,8 +268,8 @@ class LayarVideoCall(TestCase):
 
 	def test_unsur_wajib(self):
 		for kunci in ('id="menu-buka"', 'id="waktu"', 'id="poin"', 'id="lafex-img"', 'id="status"', 'id="baris-siswa"', 'id="baris-lafex"', 'id="koreksi"',
-		              "Hakarak hapara?", 'id="ya"', 'id="belum"', 'id="coba-lagi"', 'Tekan Izinkan Mikrofon di atas', "BOMDIA PRESIJA, MAUN LAFEX PREMAN BONITU AJUDA! {NAMA}! Oinsa? Mai ko'alia!",
-		              "LAFEX Lagi Ngomong...", "LAFEX Lagi Dengerin... Ko'alia took!", "LAFEX Lagi Mikir...", "LAFEX Siap",
+		              "Hakarak hapara?", 'id="ya"', 'id="belum"', 'id="coba-lagi"', 'Tekan Izinkan Mikrofon di atas', "BOMDIA PRESIJA, MAUN LIMOTALK PREMAN BONITU AJUDA! {NAMA}! Oinsa? Mai ko'alia!",
+		              "LIMOTALK Lagi Ngomong...", "LIMOTALK Lagi Dengerin... Ko'alia took!", "LIMOTALK Lagi Mikir...", "LIMOTALK Siap",
 		              "Hau la rona ho diak, bele ko'alia fali?", 'data-img="/static/img/lafex/"', 'data-chat="/api/lafex-chat/"'):
 			self.assertIn(kunci, self.html, kunci)
 
@@ -395,9 +395,9 @@ class SapaanNama(TestCase):
 
 	def test_teks_sapaan_persis_per_mode_dan_aturan_teknis(self):
 		js = self._halaman(user_grup('s1', 'pelajar')).split('<script>')[1]
-		for kalimat in ('preman:       "BOMDIA PRESIJA, MAUN LAFEX PREMAN BONITU AJUDA! {NAMA}! Oinsa? Mai ko\'alia!"',
-		                'pintar:       "BOMDIA PRESIJA, MAUN LAFEX AJUDA! {NAMA}! Mai aprende hamutuk!"',
-		                'professional: "BOMDIA, MAUN LAFEX PREMAN BONITU AJUDA Sr./a {NAMA}! Diak ka lae? Mai ko\'alia ho profesional."'.replace("\\'", "'")):
+		for kalimat in ('preman:       "BOMDIA PRESIJA, MAUN LIMOTALK PREMAN BONITU AJUDA! {NAMA}! Oinsa? Mai ko\'alia!"',
+		                'pintar:       "BOMDIA PRESIJA, MAUN LIMOTALK AJUDA! {NAMA}! Mai aprende hamutuk!"',
+		                'professional: "BOMDIA, MAUN LIMOTALK PREMAN BONITU AJUDA Sr./a {NAMA}! Diak ka lae? Mai ko\'alia ho profesional."'.replace("\\'", "'")):
 			self.assertIn(kalimat.replace("\\'", "'"), js, kalimat)
 		for kunci in ('NAMA_BAWAAN = "Maun / Mana"', 'JEDA_SAPA_MS = 1000', 'var namaUser = ambilNama()', 'sudahMenyapa', '"user_nama", "nama", "username"',
 		              'ucapkan(teks, "tetun", 1.0, ucap)', 'u.pitch = 1.0', '"Diak tebes, " + namaUser', 'setTimeout(function () { sapa(false); }, JEDA_SAPA_MS)'):

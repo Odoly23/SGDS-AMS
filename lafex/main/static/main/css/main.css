@@ -1,5 +1,5 @@
 /* ============================================================
-   LAFEX - CSS utama.
+   LIMOTALK - CSS utama.
    Menu (topbar, navbar, sidebar HP 72px, overlay) mengikuti contoh CSS SJDF.
    Nama variabel dipertahankan dari contoh (--navy dst.), tetapi NILAINYA warna Timor-Leste:
    merah, kuning, hitam, putih. Untuk kembali ke hijau SJDF, ubah --navy menjadi #00B050.
@@ -73,7 +73,7 @@ html[lang="pt"] .tx[data-l="pt"], html[lang="id"] .tx[data-l="id"] { display: in
 .brand img { height: 42px; width: 42px; object-fit: contain; flex: none; background: var(--white); border-radius: 12px; padding: 2px; }
 .brand span { font-size: 1.45rem; letter-spacing: .06em; font-weight: 900; }
 .brand b { color: var(--kuning); }
-@media(max-width:399px) { .brand span { display: none; } }   /* HP kecil: tinggal gambar buaya */
+@media(max-width:519px) { .brand span { display: none; } }   /* HP & tablet kecil: tinggal logo buaya; nama LIMOTALK tampil dari 520 px agar menu bahasa & ☰ tetap muat */
 
 .navbar-end { display: flex; align-items: center; gap: 6px; flex: none; }
 

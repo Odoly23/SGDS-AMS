@@ -1,4 +1,4 @@
-/* LAFEX - JavaScript dasar: ganti bahasa 1 klik, sidebar HP, service worker, tombol pasang di HP. */
+/* LIMOTALK - JavaScript dasar: ganti bahasa 1 klik, sidebar HP, service worker, tombol pasang di HP. */
 (function () {
   "use strict";
   var KODE = ["tet", "en", "pt", "id"];

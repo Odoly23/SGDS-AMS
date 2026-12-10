@@ -1,6 +1,6 @@
-# LAFEX - Lafaek Exploration
+# LIMOTALK
 
-**LAFEX** (*Lafaek Exploration*) adalah aplikasi web untuk menjelajahi dan belajar bahasa Timor-Leste, untuk semua usia (anak sekolah sampai ibu di pasar).
+**LIMOTALK** adalah aplikasi web untuk menjelajahi dan belajar bahasa Timor-Leste, untuk semua usia (anak sekolah sampai ibu di pasar).
 Maskotnya **lafaek** (buaya, dalam bahasa Tetun). Django + HTML + CSS + JavaScript, mobile first, bisa dipasang di layar utama HP (PWA).
 Struktur folder, gaya models/views, dekorator, `layout.html`, `navbar.html` dan menu mengikuti proyek **SJDF**.
 
